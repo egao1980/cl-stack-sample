@@ -38,6 +38,7 @@
       "bash(cd:.)",
       "bash(cd:src)",
       "bash(cd:tests)",
+      "bash(cd:agent)",
       "source-*",
       "edit-*(path:src/**)",
       "edit-*(path:tests/**)",

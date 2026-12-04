@@ -124,10 +124,11 @@ The project's [`.cl-stack-code/settings.json`](.cl-stack-code/settings.json) doe
 - editing `src/`, `tests/` and `agent/`, with the file tools or the `edit-*` tools;
 - `cl-repo test`, plus `repl-load-system` and `repl-run-tests` for this project's systems;
 - a few read-only shell commands: `git status`, `git diff`, `git log`, `ls`, `cat`, `head`, `tail`, `grep`, `wc` and `sed -n`.
+- `cd` into the project, `src/`, `tests/` or `agent/`, so the form models often write, `cd <project> && cl-repo test …`, runs (cl-stack-code 0.18.2 or later; a `cd` anywhere else still asks).
 
-It denies `.env`, `git push` and `cl-repo publish`. Anything else asks in the terminal. A headless run can't ask, so it refuses those calls and tells the model which flag would allow them.
+It denies `.env`, `git push` and `cl-repo publish`. Anything else asks in the terminal. A headless run can't ask, so it refuses those calls and tells the model which commands the project allows. Eight refused calls in a row stop the run.
 
-A shell call is allowed only when every part of it is allowed. Each simple command has two parts, `bash:<words>` and `program:<argv0>`, so `cl-repo test` needs two rules: `bash(cl-repo test *)` and `bash(program:cl-repo)`. Put personal rules in `.cl-stack-code/settings.local.json` (gitignored) or `~/.config/cl-stack-code/settings.json`. Keys never go in settings: they come from the environment.
+A shell call is allowed only when every part of it is allowed. Each simple command has two parts, `bash:<words>` and `program:<argv0>`, so `cl-repo test` needs two rules: `bash(cl-repo test *)` and `bash(program:cl-repo)`. A `cd DIR` is decided by its `cd:DIR` part alone: `bash(cd:.)` allows `cd` into the project root. Put personal rules in `.cl-stack-code/settings.local.json` (gitignored) or `~/.config/cl-stack-code/settings.json`. Keys never go in settings: they come from the environment.
 
 ### Interactive
 
