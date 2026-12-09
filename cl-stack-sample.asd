@@ -5,7 +5,7 @@
 (defsystem "cl-stack-sample"
   :version "0.1.0"
   :description "Durations like \"1h30m\": parse, format, add — with conditions and restarts"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :pathname "src"
   :serial t
