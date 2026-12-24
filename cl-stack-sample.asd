@@ -15,7 +15,7 @@
   :in-order-to ((test-op (test-op "cl-stack-sample/tests"))))
 
 (defsystem "cl-stack-sample/tests"
-  :depends-on ("cl-stack-sample" "rove")
+  :depends-on ("cl-stack-sample" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "duration-test"))
@@ -43,7 +43,7 @@
   :in-order-to ((test-op (test-op "cl-stack-sample/agent-tests"))))
 
 (defsystem "cl-stack-sample/agent-tests"
-  :depends-on ("cl-stack-sample/agent" "rove")
+  :depends-on ("cl-stack-sample/agent" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "agent-test"))
