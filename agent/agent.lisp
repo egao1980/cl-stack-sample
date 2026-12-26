@@ -114,6 +114,8 @@ TOOL-INPUT-ERROR, so it is told to fix the arguments and call again."
                                               (%object "type" "array"
                                                        "items" (%object "type" "string")))
                         "required" (vector "durations"))
+   :permission-resources
+   (constantly '("add_durations"))
    :handler (lambda (arguments)
               (let ((texts (%durations-argument arguments)))
                 (handler-case (apply #'cl-stack-sample:add-durations texts)
